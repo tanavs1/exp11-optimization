@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Optimization – Tanav Seth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <h1>Web Performance Optimization</h1>
+    <p>Image Lazy Loading and Client-Side Browser Caching</p>
+  </header>
+
+  <nav class="nav-strip">
+    <a href="#lazy">Image Lazy Loading</a>
+    <a href="#caching">Browser Storage Cache</a>
+    <a href="#student">Student Profile</a>
+  </nav>
+
+  <main class="wrapper">
+    <!-- 1. Native Image Lazy Loading -->
+    <section id="lazy" class="panel">
+      <h2>1. Native Image Lazy Loading</h2>
+      <p class="section-desc">By adding the HTML <code>loading="lazy"</code> attribute, off-screen images defer network requests until they approach the viewport:</p>
+
+      <div class="photo-grid">
+        <div class="photo-card">
+          <img src="https://picsum.photos/id/1035/340/220" alt="Mountain Waterfall" loading="lazy" width="340" height="220">
+          <div class="photo-meta">
+            <strong>Mountain Waterfall</strong>
+            <span>loading="lazy" enabled</span>
+          </div>
+        </div>
+
+        <div class="photo-card">
+          <img src="https://picsum.photos/id/1039/340/220" alt="Forest Trail" loading="lazy" width="340" height="220">
+          <div class="photo-meta">
+            <strong>Forest Trail</strong>
+            <span>loading="lazy" enabled</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Client-Side Browser Caching Demo -->
+    <section id="caching" class="panel">
+      <h2>2. Browser Storage Caching Demo</h2>
+      <p class="section-desc">Test how client-side <code>localStorage</code> caching eliminates redundant network round-trips for repeated data lookups:</p>
+
+      <div class="cache-controller">
+        <button class="action-btn" onclick="executeCacheTest()">Fetch Data</button>
+        <button class="clear-btn" onclick="clearCachedData()">Clear Storage</button>
+      </div>
+
+      <div id="cacheResult" class="cache-status-box">Click "Fetch Data" to run the test.</div>
+    </section>
+
+    <!-- 3. Student Details -->
+    <section id="student" class="panel student-panel">
+      <h2>Student Details</h2>
+      <div class="profile-grid">
+        <div><strong>Student:</strong> Tanav Seth</div>
+        <div><strong>Subject:</strong> Web Design Lab (JCS308)</div>
+        <div><strong>College:</strong> JSS University, Noida</div>
+        <div><strong>Focus:</strong> Client-Side Web Optimization</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>&copy; 2026 Tanav Seth &bull; Web Design Lab Experiment 11 &bull; JSS University</p>
+  </footer>
+
+  <script>
+    function executeCacheTest() {
+      const box = document.getElementById("cacheResult");
+      const cached = localStorage.getItem("tanav_opt_cache");
+
+      if (cached) {
+        box.className = "cache-status-box cached";
+        box.innerHTML = `<strong>Cache Hit (0ms network cost):</strong> Retrieved stored record saved at ${cached}.`;
+      } else {
+        const timestamp = new Date().toLocaleTimeString();
+        localStorage.setItem("tanav_opt_cache", timestamp);
+        box.className = "cache-status-box fresh";
+        box.innerHTML = `<strong>Initial Fetch (Saved to Cache):</strong> Fresh record saved at ${timestamp}. Click "Fetch Data" again to verify cache hit.`;
+      }
+    }
+
+    function clearCachedData() {
+      localStorage.removeItem("tanav_opt_cache");
+      const box = document.getElementById("cacheResult");
+      box.className = "cache-status-box";
+      box.innerHTML = "Cache storage cleared. Ready for fresh fetch.";
+    }
+  </script>
+</body>
+</html>
