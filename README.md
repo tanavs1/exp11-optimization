@@ -7,5 +7,6 @@ Practical demonstration of frontend speed optimization techniques:
 
 ## Student Information
 - **Student:** Tanav Seth
+- **Enrollment No:** J250212105
 - **Subject:** Web Design Lab (JCS308)
 - **Institution:** JSS University, Noida
